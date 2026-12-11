@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read-only pre-checks of the files delivered for a carbon project | Alberto Lozada Silva</title>
+<meta name="description" content="Reproducible pre-checks of GIS layers, Excel workbooks and PDF reports: it flags what deserves a closer look and refuses to compare what is not comparable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/project.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../">Alberto Lozada Silva</a>
+    <a class="back" href="../../#projects"><span class="en">All projects</span><span class="es">Todos los proyectos</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow"><span class="en">Audit-grade spatial checks</span><span class="es">Controles espaciales de auditoría</span></p>
+    <h1><span class="en">Read-only pre-checks of the files delivered for a carbon project</span><span class="es">Controles previos, de solo lectura, de los archivos entregados en un proyecto de carbono</span></h1>
+    <p class="repo">geoqa-precheck</p>
+    <p class="lead"><span class="en">Reproducible pre-checks of GIS layers, Excel workbooks and PDF reports: it flags what deserves a closer look and refuses to compare what is not comparable.</span><span class="es">Controles previos reproducibles de capas SIG, libros Excel e informes PDF: señala qué merece una revisión más detallada y se niega a comparar lo que no es comparable.</span></p>
+    <div class="meta"><span class="badge done"><span class="en">Available</span><span class="es">Disponible</span></span><span class="tag">Python</span><span class="tag">QA/QC</span><span class="tag">Excel</span><span class="tag">PDF</span></div>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/albertolozada/geoqa-precheck"><span class="en">View the code on GitHub</span><span class="es">Ver el código en GitHub</span></a>
+      
+    </div>
+  </div>
+  <figure><img src="https://raw.githubusercontent.com/albertolozada/geoqa-precheck/main/demo/demo.gif" alt="GeoQA Precheck run on a synthetic project: command, console summary and diagnostics (the tool writes its reports in Spanish)." loading="lazy"><figcaption><span class="en">GeoQA Precheck run on a synthetic project: command, console summary and diagnostics (the tool writes its reports in Spanish).</span><span class="es">GeoQA Precheck ejecutado sobre un proyecto sintético: comando, resumen de consola y diagnósticos (la herramienta escribe sus informes en español).</span></figcaption></figure>
+  <section><h2><span class="en">Question</span><span class="es">Pregunta</span></h2><p><span class="en">Before reading a project document in detail, can the delivered files themselves show where to look: a layer in the wrong CRS, overlapping strata, duplicated plots, a declared area that does not match the map, a formula clipped to zero, a reported reduction that does not match the annex?</span><span class="es">Antes de leer en detalle un documento de proyecto, ¿pueden los propios archivos entregados indicar dónde mirar: una capa en un CRS equivocado, estratos solapados, parcelas duplicadas, un área declarada que no cuadra con el mapa, una fórmula recortada a cero, una reducción reportada que no coincide con el anexo?</span></p></section><section><h2><span class="en">Data and method</span><span class="es">Datos y método</span></h2><ul><li><span class="en">Always: inventory of files, CRS, null, empty, invalid and duplicated geometries, polygon areas and table structure.</span><span class="es">Siempre: inventario de archivos, CRS, geometrías nulas, vacías, inválidas y duplicadas, áreas de polígonos y estructura de tablas.</span></li><li><span class="en">Optional, from a manifest with declared values, tolerances and their source: overlaps, declared vs. calculated areas, Excel formulas, class areas against cells, parameters, monitoring periods, soil organic carbon, workbook comparisons and reported reductions read from PDF.</span><span class="es">Opcionales, a partir de un manifiesto con valores declarados, tolerancias y su fuente: solapamientos, áreas declaradas frente a calculadas, fórmulas de Excel, áreas por clase frente a celdas, parámetros, periodos de monitoreo, carbono orgánico del suelo, comparación de libros y reducciones reportadas leídas del PDF.</span></li><li><span class="en">Inputs are never modified; results go to a new folder as report.json, report.md and issues.csv, with statistics only, no rows or coordinates.</span><span class="es">Las entradas nunca se modifican; los resultados van a una carpeta nueva como report.json, report.md e issues.csv, solo con estadísticas, sin filas ni coordenadas.</span></li></ul></section><section><h2><span class="en">Results</span><span class="es">Resultados</span></h2><h3><span class="en">How well it works</span><span class="es">Qué tan bien funciona</span></h3><p><span class="en">On the synthetic project of carbon-geo-mcp, which has eight problems planted on purpose:</span><span class="es">Sobre el proyecto sintético de carbon-geo-mcp, que tiene ocho problemas sembrados a propósito:</span></p><div class="table-wrap"><table><thead><tr><th><span class="en">Planted problem</span><span class="es">Problema sembrado</span></th><th><span class="en">Result</span><span class="es">Resultado</span></th></tr></thead><tbody><tr><td><span class="en">Two strata overlap by 50 ha</span><span class="es">Dos estratos se solapan 50 ha</span></td><td><span class="en">Found</span><span class="es">Encontrado</span></td></tr><tr><td><span class="en">Two plots share the same coordinates</span><span class="es">Dos parcelas comparten coordenadas</span></td><td><span class="en">Found</span><span class="es">Encontrado</span></td></tr><tr><td><span class="en">Declared area vs. map</span><span class="es">Área declarada frente al mapa</span></td><td><span class="en">Not compared, on purpose: blocked until the overlap is resolved</span><span class="es">No comparada, a propósito: bloqueada hasta resolver el solape</span></td></tr><tr><td><span class="en">Protected area overlap and plot positions (5 problems)</span><span class="es">Solape con área protegida y posición de parcelas (5 problemas)</span></td><td><span class="en">Out of scope: covered by carbon-geo-mcp</span><span class="es">Fuera de alcance: los cubre carbon-geo-mcp</span></td></tr><tr><td><span class="en">Automated tests</span><span class="es">Tests automáticos</span></td><td><span class="en">49 tests, all passing</span><span class="es">49 tests, todos superados</span></td></tr></tbody></table></div></section><section><h2><span class="en">Limitations</span><span class="es">Limitaciones</span></h2><ul><li><span class="en">An area comparison only makes sense when both sides describe the same thing: clipping, exclusions, years, classes, datum and units.</span><span class="es">Una comparación de áreas solo tiene sentido si ambos lados describen lo mismo: recortes, exclusiones, años, clases, datum y unidades.</span></li><li><span class="en">A warning is a technical signal, not an audit finding or a statement of conformity with any standard.</span><span class="es">Una advertencia es una señal técnica, no un hallazgo de auditoría ni una declaración de conformidad con ningún estándar.</span></li><li><span class="en">Excel formulas are not recalculated: cached values are read.</span><span class="es">Las fórmulas de Excel no se recalculan: se leen los valores guardados.</span></li></ul></section>
+  <section><h2><span class="en">Reproduce it</span><span class="es">Reproducirlo</span></h2><p><span class="en">Code, data sources, the full method and step-by-step instructions are in the repository README.</span><span class="es">El código, las fuentes de datos, el método completo y las instrucciones paso a paso están en el README del repositorio.</span> <a href="https://github.com/albertolozada/geoqa-precheck#readme">https://github.com/albertolozada/geoqa-precheck</a></p></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Alberto Lozada Silva</span>
+    <span><a href="https://github.com/albertolozada">GitHub</a> · <a href="https://www.linkedin.com/in/alberto-lozada-silva/">LinkedIn</a></span>
+  </div>
+</footer>
+<script src="../../assets/lang.js"></script>
+</body>
+</html>
