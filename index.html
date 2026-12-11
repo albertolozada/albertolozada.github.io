@@ -105,6 +105,14 @@
   .badge.progress { color: var(--badge-progress); background: var(--badge-progress-bg); }
   .badge.planned { color: var(--badge-planned); background: var(--badge-planned-bg); }
   .badge.done { color: var(--accent); background: var(--accent-soft); }
+  .thumb {
+    display: block; margin: -20px -20px 4px; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--line); background: var(--accent-soft);
+  }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+  a.thumb:hover img { transform: scale(1.03); }
+  .thumb.placeholder { display: grid; place-items: center; color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .thumb img { transition: none; } a.thumb:hover img { transform: none; } }
   .card h3 a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
   .tag { font-size: 12px; color: var(--muted); border: 1px solid var(--line); padding: 1px 8px; border-radius: 999px; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
@@ -219,6 +227,7 @@
       </p>
       <div class="grid">
         <div class="card">
+          <a class="thumb" href="projects/carbon-geo-mcp/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/carbon-geo-mcp.webp" alt="Check map of a synthetic project: strata, plots and flagged problems" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/carbon-geo-mcp/">carbon-geo-mcp</a></h3>
           <p>
             <span class="en">An MCP server with audit-oriented GIS tools: a CRS plan before measuring, area by stratum, declared vs. calculated areas, overlaps, plot checks, forest loss, satellite imagery availability and check maps.</span>
@@ -231,6 +240,7 @@
           </div>
         </div>
         <div class="card">
+          <a class="thumb" href="projects/deforestation-hotspots-colombia/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/deforestation-hotspots-colombia.webp" alt="Deforestation hot spots and cold spots in the Chocó and the Amazon deforestation arc" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/deforestation-hotspots-colombia/">deforestation-hotspots-colombia</a></h3>
           <p>
             <span class="en">Where does deforestation cluster in the Colombian Amazon and Chocó? Moran's I and Getis-Ord Gi* run by an AI agent through gis-mcp, and a VT0007-style (VM0048) risk map test: adding past hot spots halves the allocation error.</span>
@@ -243,6 +253,7 @@
           </div>
         </div>
         <div class="card">
+          <a class="thumb" href="projects/ndvi-sentinel2-redd/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/ndvi-sentinel2-redd.webp" alt="Dry-season Sentinel-2 NDVI of Tinigua National Natural Park" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/ndvi-sentinel2-redd/">ndvi-sentinel2-redd</a></h3>
           <p>
             <span class="en">How much did vegetation drop in Tinigua National Natural Park (Colombian Amazon) between 2019 and 2025? Dry-season Sentinel-2 NDVI, crossed with ESA WorldCover and checked against Hansen GFC, read from public COGs.</span>
@@ -255,6 +266,7 @@
           </div>
         </div>
         <div class="card">
+          <a class="thumb" href="projects/geoqa-precheck/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/geoqa-precheck.webp" alt="Terminal view of a geoqa-precheck report with warnings and blocked checks" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/geoqa-precheck/">geoqa-precheck</a></h3>
           <p>
             <span class="en">Reproducible pre-checks of the GIS layers, Excel workbooks and PDF reports delivered for a carbon project: CRS, geometry, declared vs. calculated areas, formulas, parameters, monitoring periods and reported reductions, with JSON, Markdown and CSV reports.</span>
@@ -267,6 +279,7 @@
           </div>
         </div>
         <div class="card">
+          <a class="thumb" href="projects/organic-soils-colombia/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/organic-soils-colombia.webp" alt="Map and bar chart of organic soil emissions by department in Colombia" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/organic-soils-colombia/">organic-soils-colombia</a></h3>
           <p>
             <span class="en">How much do drained and burned organic soils emit in Colombia? An independent IPCC Tier 1 recalculation, and a pilot in Meta that rebuilds the published figure from open land cover, oil palm, OSM and MODIS burned area data.</span>
@@ -279,6 +292,9 @@
           </div>
         </div>
         <div class="card">
+          <div class="thumb placeholder" aria-hidden="true">
+            <svg width="88" height="56" viewBox="0 0 88 56" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="24" height="44" rx="3"/><rect x="32" y="6" width="24" height="44" rx="3"/><rect x="62" y="6" width="24" height="44" rx="3"/><path d="M7 38l6-8 5 5 4-6M37 38l6-10 5 6 4-4M67 38l5-6 6 6 3-5" stroke-linejoin="round"/></svg>
+          </div>
           <h3>qgis-audit-atlas</h3>
           <p>
             <span class="en">An automated QGIS atlas that produces one evidence map per stratum or monitoring plot.</span>
