@@ -316,6 +316,58 @@ PROJECTS = [
         ],
     },
     {
+        "repo": "change-map-accuracy",
+        "eyebrow": t("Audit-grade spatial checks", "Controles espaciales de auditoría"),
+        "title": t("How good is a change map, and how much change is really there?",
+                   "¿Qué tan bueno es un mapa de cambio y cuánto cambio hay en realidad?"),
+        "lead": t("Design-based area and accuracy estimation (Olofsson et al. 2014, Stehman 2014), checked against the published examples and applied to the European Forest Disturbance Atlas in Slovenia with an open reference sample: the map counts 1,590 km² disturbed in 1985-2023, the sample estimates 1,052 ± 208 km².",
+                  "Estimación de área y exactitud basada en el diseño muestral (Olofsson et al. 2014, Stehman 2014), comprobada con los ejemplos publicados y aplicada al European Forest Disturbance Atlas en Eslovenia con una muestra de referencia abierta: el mapa cuenta 1.590 km² perturbados en 1985-2023 y la muestra estima 1.052 ± 208 km²."),
+        "badge": ("done", t("Available", "Disponible")),
+        "tags": ["Python", "Accuracy assessment", "Stratified sampling", "EFDA"],
+        "colab": None,
+        "figures": [("docs/demo.gif", t("The map, the 978 interpreted sites, the error matrix and the disturbed area: map against sample-based estimate.",
+                                        "El mapa, los 978 puntos interpretados, la matriz de error y el área perturbada: mapa frente a estimación a partir de la muestra."))],
+        "sections": [
+            (t("Question", "Pregunta"), [
+                ("p", t("Counting the pixels of a change map does not give the area of change: every map has omission and commission errors, and they rarely cancel out. Good practice is to estimate the area from a probability sample of reference observations, with a confidence interval and the user's, producer's and overall accuracy of the map.",
+                        "Contar los píxeles de un mapa de cambio no da el área de cambio: todo mapa tiene errores de omisión y de comisión, y rara vez se compensan. La buena práctica es estimar el área a partir de una muestra probabilística de observaciones de referencia, con su intervalo de confianza y la exactitud de usuario, de productor y global del mapa.")),
+            ]),
+            (t("Data and method", "Datos y método"), [
+                ("ul", [
+                    t("Map: European Forest Disturbance Atlas 2.1.1 (Viana-Soto and Senf 2025), 30 m, 1985-2023, CC BY 4.0.",
+                      "Mapa: European Forest Disturbance Atlas 2.1.1 (Viana-Soto y Senf 2025), 30 m, 1985-2023, CC BY 4.0."),
+                    t("Reference: European forest disturbance database (Senf et al. 2026), 1,000 sites per country interpreted on Landsat time series, stratified 500 / 500 by the same map, CC BY 4.0.",
+                      "Referencia: base europea de perturbaciones forestales (Senf et al. 2026), 1.000 puntos por país interpretados sobre series Landsat, estratificados 500 / 500 con el mismo mapa, CC BY 4.0."),
+                    t("Estimator: Stehman (2014), because 22 sites have a map class different from their stratum; the Olofsson estimator with the wrong strata would move the area by 213 km².",
+                      "Estimador: Stehman (2014), porque 22 puntos tienen una clase de mapa distinta de su estrato; el estimador de Olofsson con los estratos equivocados movería el área 213 km²."),
+                ]),
+            ]),
+            (t("Results", "Resultados"), [
+                ("p", t("In Slovenia the map is 51 % above the sample-based estimate of forest disturbed in 1985-2023, with a user's accuracy of 0.36 and a producer's accuracy of 0.57 for the disturbed class, and it is above the upper confidence limit in every decade.",
+                        "En Eslovenia el mapa está un 51 % por encima de la estimación del bosque perturbado en 1985-2023 a partir de la muestra, con una exactitud de usuario de 0,36 y de productor de 0,57 para la clase perturbada, y supera el límite superior del intervalo de confianza en todas las décadas.")),
+                ("fig", "outputs/figures/slovenia_area.png", t("Map area and sample-based estimates, total and by decade, with 95 % confidence intervals.",
+                                                                "Área del mapa y estimaciones a partir de la muestra, total y por década, con intervalos de confianza del 95 %.")),
+                ("h3", t("How well it works", "Qué tan bien funciona")),
+                ("table", [t("Check", "Comprobación"), t("Result", "Resultado")], [
+                    [t("Worked examples of Olofsson et al. (2014) and Stehman (2014) against the R package mapaccuracy", "Ejemplos de Olofsson et al. (2014) y Stehman (2014) frente al paquete de R mapaccuracy"), t("Same values to 6 decimals", "Mismos valores al sexto decimal")],
+                    [t("Sample size for SE 0.01 in overall accuracy (paper: 641)", "Tamaño de muestra para un error estándar de 0,01 en la exactitud global (artículo: 641)"), t("641", "641")],
+                    [t("2,000 simulated samples with known true area", "2.000 muestras simuladas con área real conocida"), t("95 % interval covers it 94.2 % of the time, bias 0.03 %", "El intervalo del 95 % lo cubre el 94,2 % de las veces, sesgo 0,03 %")],
+                    [t("Stratum sizes against Table 1 of the database paper", "Tamaño de los estratos frente a la tabla 1 del artículo de la base"), t("13,380 km² of forest, identical", "13.380 km² de bosque, idéntico")],
+                ]),
+            ]),
+            (t("Limitations", "Limitaciones"), [
+                ("ul", [
+                    t("The reference counts a loss of more than 50 % of the canopy; EFDA also maps partial disturbances, so part of the commission is a difference in definitions.",
+                      "La referencia solo cuenta pérdidas de más del 50 % del dosel; EFDA también cartografía perturbaciones parciales, así que parte de la comisión es una diferencia de definiciones."),
+                    t("22 sites fall outside the map's forest mask and were left out; part of the reference sites overlap the map's training data.",
+                      "22 puntos caen fuera de la máscara de bosque del mapa y se excluyeron; parte de los puntos de referencia coincide con los datos de entrenamiento del mapa."),
+                    t("The reference database is described in a preprint under review.",
+                      "La base de referencia se describe en un preprint en revisión."),
+                ]),
+            ]),
+        ],
+    },
+    {
         "repo": "organic-soils-colombia",
         "eyebrow": t("Carbon accounting", "Contabilidad de carbono"),
         "title": t("Organic soil emissions in Colombia: IPCC Tier 1 recalculation and an open-data pilot in Meta",

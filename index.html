@@ -292,6 +292,19 @@
           </div>
         </div>
         <div class="card">
+          <a class="thumb" href="projects/change-map-accuracy/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/change-map-accuracy.webp" alt="Forest disturbance map of Slovenia with the reference sites coloured by agreement with the map" width="640" height="360" loading="lazy" decoding="async"></a>
+          <h3><a href="projects/change-map-accuracy/">change-map-accuracy</a></h3>
+          <p>
+            <span class="en">How good is a change map, and how much change is really there? Design-based area and accuracy estimation (Olofsson 2014, Stehman 2014) applied to the European Forest Disturbance Atlas in Slovenia: the map counts 1,590 km² disturbed, an open reference sample estimates 1,052 ± 208 km².</span>
+            <span class="es">¿Qué tan bueno es un mapa de cambio y cuánto cambio hay en realidad? Estimación de área y exactitud basada en el diseño muestral (Olofsson 2014, Stehman 2014) aplicada al European Forest Disturbance Atlas en Eslovenia: el mapa cuenta 1.590 km² perturbados y una muestra de referencia abierta estima 1.052 ± 208 km².</span>
+          </p>
+          <div class="meta">
+            <a class="tag" href="https://github.com/albertolozada/change-map-accuracy">GitHub</a>
+            <span class="badge done"><span class="en">Available</span><span class="es">Disponible</span></span>
+            <span class="tag">Python</span><span class="tag">Accuracy</span><span class="tag">Sampling</span>
+          </div>
+        </div>
+        <div class="card">
           <a class="thumb" href="projects/organic-soils-colombia/" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/organic-soils-colombia.webp" alt="Map and bar chart of organic soil emissions by department in Colombia" width="640" height="360" loading="lazy" decoding="async"></a>
           <h3><a href="projects/organic-soils-colombia/">organic-soils-colombia</a></h3>
           <p>
@@ -425,6 +438,12 @@
         es: "Meta: emisiones por drenaje y fuego en suelos orgánicos 2021-2024"
       },
       {
+        name: "change-map-accuracy",
+        latlng: [46.1, 14.8],
+        en: "Slovenia: accuracy and area of a forest disturbance map, 1985-2023",
+        es: "Eslovenia: exactitud y área de un mapa de perturbación forestal, 1985-2023"
+      },
+      {
         name: "ndvi-sentinel2-redd",
         latlng: [2.47, -74.18],
         en: "Tinigua National Natural Park: Sentinel-2 NDVI change 2019-2025",
@@ -436,6 +455,7 @@
         .addTo(map)
         .bindPopup("<strong><a href='projects/" + s.name + "/'>" + s.name + "</a></strong><br><span class='en'>" + s.en + "</span><span class='es'>" + s.es + "</span>");
     });
+    map.fitBounds(studies.map(function (s) { return s.latlng; }), { padding: [30, 30] });
   })();
 </script>
 </body>
