@@ -130,6 +130,26 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
+  .first-request { margin-top: 32px; max-width: 760px; }
+  .first-request h2 { font-size: 18px; margin: 0 0 4px; }
+  .first-request .sub { margin-bottom: 12px; }
+  .prompt-box { position: relative; }
+  .prompt {
+    margin: 0; padding: 14px 16px 44px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.6;
+  }
+  .prompt .ph { color: var(--accent); font-weight: 600; }
+  .copy {
+    position: absolute; right: 10px; bottom: 10px; font: inherit; font-size: 13px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 999px;
+    padding: 4px 12px; cursor: pointer;
+  }
+  .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .builds { display: grid; gap: 28px; }
+  .build h3 { margin: 0 0 4px; font-size: 17px; }
+  .build p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+
   @media (max-width: 640px) {
     nav.links { display: none; }
     .hero { padding: 48px 16px 32px; }
@@ -145,6 +165,7 @@
     <nav class="links" aria-label="Sections">
       <a href="#focus"><span class="en">Focus</span><span class="es">Enfoque</span></a>
       <a href="#projects"><span class="en">Projects</span><span class="es">Proyectos</span></a>
+      <a href="#build"><span class="en">Your area</span><span class="es">Tu zona</span></a>
       <a href="#map-section"><span class="en">Map</span><span class="es">Mapa</span></a>
       <a href="#principles"><span class="en">How I work</span><span class="es">Cómo trabajo</span></a>
     </nav>
@@ -173,6 +194,17 @@
       <a class="btn primary" href="#projects"><span class="en">See projects</span><span class="es">Ver proyectos</span></a>
       <a class="btn ghost" href="https://github.com/albertolozada">GitHub</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/alberto-lozada-silva/">LinkedIn</a>
+    </div>
+    <div class="first-request">
+      <h2><span class="en">Try your first request</span><span class="es">Prueba una primera petición</span></h2>
+      <p class="sub">
+        <span class="en">Paste it into an AI coding agent such as Claude Code, Codex or Cursor. It reruns one of the projects and checks it against its own README.</span>
+        <span class="es">Pégala en un agente de IA para programar, como Claude Code, Codex o Cursor. Vuelve a ejecutar uno de los proyectos y lo contrasta con su propio README.</span>
+      </p>
+      <div class="prompt-box">
+            <pre class="prompt" id="prompt-first"><span class="en">Clone https://github.com/albertolozada/change-map-accuracy and install it from environment.yml. Run python scripts/02_estimate.py --country slovenia and python -m pytest tests (neither downloads the map). Then tell me whether the disturbed forest area and its 95 % confidence interval match the README, and why the Stehman estimate is smaller than the naive Olofsson one.</span><span class="es">Clona https://github.com/albertolozada/change-map-accuracy e instálalo con environment.yml. Ejecuta python scripts/02_estimate.py --country slovenia y python -m pytest tests (ninguno descarga el mapa). Después dime si la superficie de bosque perturbado y su intervalo de confianza del 95 % coinciden con el README, y por qué la estimación de Stehman es menor que la de Olofsson aplicada sin más.</span></pre>
+            <button type="button" class="copy" data-copy="prompt-first"><span class="en">Copy</span><span class="es">Copiar</span></button>
+          </div>
     </div>
   </div>
 
@@ -335,6 +367,42 @@
     </div>
   </section>
 
+  <section id="build">
+    <div class="wrap">
+      <h2><span class="en">Build this for your area</span><span class="es">Constrúyelo para tu zona</span></h2>
+      <p class="sub">
+        <span class="en">Each prompt repeats a published project for a place you choose. Replace the parts in angle brackets and paste it into an AI coding agent. The prompts ask the agent to keep the method, state its sources and say what it could not check.</span>
+        <span class="es">Cada prompt repite un proyecto publicado para el lugar que elijas. Sustituye las partes entre ángulos y pégalo en un agente de IA para programar. Los prompts piden al agente que mantenga el método, cite sus fuentes y diga qué no pudo comprobar.</span>
+      </p>
+      <div class="builds">
+        <div class="build">
+          <h3><a href="projects/change-map-accuracy/">change-map-accuracy</a></h3>
+          <p><span class="en">Area and accuracy of forest disturbance in another European country.</span><span class="es">Superficie y exactitud de la perturbación forestal en otro país europeo.</span></p>
+          <div class="prompt-box">
+            <pre class="prompt" id="prompt-cma"><span class="en">Clone https://github.com/albertolozada/change-map-accuracy and repeat the Slovenia analysis for <span class="ph">&lt;a country of the European Forest Disturbance Atlas, for example portugal&gt;</span>, passing --country with the name used in the reference database to scripts/01_prepare.py, 02_estimate.py and 03_figures.py. Do not change the estimators in src/accuracy.py. Before estimating, tell me how many reference sites the country has and how large its forest stratum is. Report the disturbed forest area with its 95 % confidence interval, the user's, producer's and overall accuracy, and how many sites fall outside the map mask or in a stratum that does not match the map.</span><span class="es">Clona https://github.com/albertolozada/change-map-accuracy y repite el análisis de Eslovenia para <span class="ph">&lt;un país del European Forest Disturbance Atlas, por ejemplo portugal&gt;</span>, pasando --country con el nombre que usa la base de referencia a scripts/01_prepare.py, 02_estimate.py y 03_figures.py. No cambies los estimadores de src/accuracy.py. Antes de estimar, dime cuántos sitios de referencia tiene el país y qué superficie tiene su estrato de bosque. Informa la superficie de bosque perturbado con su intervalo de confianza del 95 %, las exactitudes de usuario, de productor y global, y cuántos sitios caen fuera de la máscara del mapa o en un estrato que no coincide con el mapa.</span></pre>
+            <button type="button" class="copy" data-copy="prompt-cma"><span class="en">Copy</span><span class="es">Copiar</span></button>
+          </div>
+        </div>
+        <div class="build">
+          <h3><a href="projects/ndvi-sentinel2-redd/">ndvi-sentinel2-redd</a></h3>
+          <p><span class="en">Dry-season NDVI change in another protected area.</span><span class="es">Cambio del NDVI de estación seca en otra área protegida.</span></p>
+          <div class="prompt-box">
+            <pre class="prompt" id="prompt-ndvi"><span class="en">Clone https://github.com/albertolozada/ndvi-sentinel2-redd and repeat the analysis for <span class="ph">&lt;protected area&gt;</span> in <span class="ph">&lt;country&gt;</span>. In notebooks/01_analysis.ipynb and scripts/quality_report.py, replace the RUNAP boundary, which only covers Colombia, with the official boundary of my area <span class="ph">&lt;file or official source&gt;</span>; if you cannot find an official one, ask me before using another source. Set DRY_MONTHS to the dry season of my area <span class="ph">&lt;months&gt;</span>, BEFORE, AFTER and SERIES_YEARS to <span class="ph">&lt;years&gt;</span>, and replace the Tinigua titles. Keep the same months in every year, the SCL cloud mask, the UTM measurement CRS and the check against Hansen GFC v1.13. Before running, list each source with its publisher, licence and version. At the end, give the scenes and clear dates per season from the quality report, and say which seasons have too few clear dates to compare.</span><span class="es">Clona https://github.com/albertolozada/ndvi-sentinel2-redd y repite el análisis para <span class="ph">&lt;área protegida&gt;</span> en <span class="ph">&lt;país&gt;</span>. En notebooks/01_analysis.ipynb y scripts/quality_report.py, sustituye el límite de RUNAP, que solo cubre Colombia, por el límite oficial de mi área <span class="ph">&lt;archivo o fuente oficial&gt;</span>; si no encuentras uno oficial, pregúntame antes de usar otra fuente. Pon en DRY_MONTHS la estación seca de mi zona <span class="ph">&lt;meses&gt;</span>, en BEFORE, AFTER y SERIES_YEARS <span class="ph">&lt;años&gt;</span>, y cambia los títulos de Tinigua. Mantén los mismos meses todos los años, la máscara de nubes SCL, el CRS UTM de medición y el contraste con Hansen GFC v1.13. Antes de ejecutar, lista cada fuente con su editor, licencia y versión. Al final, da las escenas y fechas despejadas por estación según el informe de calidad, y di qué estaciones tienen muy pocas fechas despejadas para compararlas.</span></pre>
+            <button type="button" class="copy" data-copy="prompt-ndvi"><span class="en">Copy</span><span class="es">Copiar</span></button>
+          </div>
+        </div>
+        <div class="build">
+          <h3><a href="projects/deforestation-hotspots-colombia/">deforestation-hotspots-colombia</a></h3>
+          <p><span class="en">Deforestation hot spots in another region.</span><span class="es">Focos de deforestación en otra región.</span></p>
+          <div class="prompt-box">
+            <pre class="prompt" id="prompt-defor"><span class="en">Clone https://github.com/albertolozada/deforestation-hotspots-colombia and repeat the analysis for <span class="ph">&lt;one or more first-level administrative units of a country, for example Madre de Dios, Peru&gt;</span>. In every script that uses them, replace the Colombian geoBoundaries ADM1 file with the one of my country, the REGIONS and Hansen TILES lists with ones that cover my region, and the Colombian equal-area CRS (LAEA_COL) with one centred on my region; adapt scripts/00_crs_choice.py to compare the candidate CRS for my region and justify the choice. Keep Hansen GFC v1.13, the 5 km hexagons, the three loss periods, 9,999 permutations and the FDR correction. Report Moran's I per period, the share of loss inside Gi* hot spots, the CRS used and anything you could not check.</span><span class="es">Clona https://github.com/albertolozada/deforestation-hotspots-colombia y repite el análisis para <span class="ph">&lt;una o varias unidades administrativas de primer nivel de un país, por ejemplo Madre de Dios, Perú&gt;</span>. En todos los scripts que los usan, sustituye el archivo ADM1 de geoBoundaries de Colombia por el de mi país, las listas REGIONS y TILES de Hansen por otras que cubran mi región, y el CRS de igual área de Colombia (LAEA_COL) por uno centrado en mi región; adapta scripts/00_crs_choice.py para comparar los CRS candidatos en mi región y justificar la elección. Mantén Hansen GFC v1.13, los hexágonos de 5 km, los tres periodos de pérdida, las 9.999 permutaciones y la corrección FDR. Informa el I de Moran por periodo, la parte de la pérdida dentro de los focos Gi*, el CRS usado y lo que no hayas podido comprobar.</span></pre>
+            <button type="button" class="copy" data-copy="prompt-defor"><span class="en">Copy</span><span class="es">Copiar</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="map-section">
     <div class="wrap">
       <h2><span class="en">Case study areas</span><span class="es">Áreas de estudio</span></h2>
@@ -404,6 +472,22 @@
       b.addEventListener("click", function () { setLang(b.dataset.setLang); });
     });
     setLang(initial);
+
+    // Copy buttons for the prompts: copy the text in the language on screen
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      var label = btn.innerHTML;
+      btn.addEventListener("click", function () {
+        var box = document.getElementById(btn.dataset.copy);
+        var part = box.querySelector("." + document.documentElement.lang) || box;
+        var done = function () {
+          btn.innerHTML = '<span class="en">Copied</span><span class="es">Copiado</span>';
+          setTimeout(function () { btn.innerHTML = label; }, 2000);
+        };
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(part.textContent.trim()).then(done, function () {});
+        }
+      });
+    });
 
     // Map
     if (typeof L === "undefined") return;
